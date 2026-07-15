@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>DrobPat V1</title>
+
+<style>
+body{
+    margin:0;
+    background:#111;
+    color:white;
+    font-family:Arial;
+}
+
+.header{
+    background:#222;
+    padding:15px;
+    text-align:center;
+    font-size:28px;
+}
+
+.editor{
+    padding:15px;
+}
+
+textarea{
+    width:100%;
+    height:250px;
+    background:#050505;
+    color:#00ff00;
+    font-family:monospace;
+    font-size:16px;
+    padding:10px;
+    box-sizing:border-box;
+}
+
+button{
+    padding:12px 25px;
+    margin:5px;
+    cursor:pointer;
+}
+
+#screen{
+    background:white;
+    color:black;
+    height:250px;
+    margin:15px;
+    padding:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+DrobPat V1
+<br>
+HTML Notepad
+</div>
+
+
+<div class="editor">
+
+<h3>Write HTML Script:</h3>
+
+<textarea id="code">
+<h1>World Game</h1>
+
+<p>Player Loaded</p>
+
+<button onclick="start()">Start World</button>
+
+<p id="text"></p>
+
+<script>
+function start(){
+document.getElementById("text").innerHTML =
+"World Started! Player Spawned!";
+}
+</script>
+</textarea>
+
+
+<button onclick="runCode()">
+Run World
+</button>
+
+<button onclick="saveCode()">
+Save
+</button>
+
+</div>
+
+
+<h3 style="text-align:center;">
+Preview
+</h3>
+
+<div id="screen">
+No World Running
+</div>
+
+
+<script>
+
+function runCode(){
+
+let code=document.getElementById("code").value;
+
+let screen=document.getElementById("screen");
+
+screen.innerHTML=code;
+
+}
+
+
+function saveCode(){
+
+localStorage.setItem(
+"DrobPatSave",
+document.getElementById("code").value
+);
+
+alert("Saved!");
+
+}
+
+
+window.onload=function(){
+
+let save=localStorage.getItem("DrobPatSave");
+
+if(save){
+document.getElementById("code").value=save;
+}
+
+}
+
+</script>
+
+
+</body>
+</html>
